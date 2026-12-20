@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#080d16" />
+    <title>StreamDock — Local HLS Downloader</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <header class="app-header">
+        <a class="brand" href="./" aria-label="StreamDock home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="28" height="28">
+              <defs>
+                <linearGradient id="brand-gradient" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#38bdf8" />
+                  <stop offset="1" stop-color="#22c55e" />
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="28" height="28" rx="8" fill="url(#brand-gradient)" />
+              <path d="M12.5 9.5v13l10-6.5-10-6.5Z" fill="#fff" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>StreamDock</strong>
+            <span>Local HLS downloader</span>
+          </span>
+        </a>
+        <div class="header-meta">
+          <span class="pill pill-green">100% local</span>
+          <span class="pill">No backend</span>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Client-side processor</p>
+            <h1>Download HLS and web video in your browser.</h1>
+            <p class="lede">
+              Playlists, keys, segments and remuxing stay on this machine. Open a stream from the
+              extension, or paste a URL below.
+            </p>
+          </div>
+          <form id="url-form" class="url-form" autocomplete="off">
+            <label class="sr-only" for="url-input">Media or playlist URL</label>
+            <input
+              id="url-input"
+              name="url"
+              type="url"
+              inputmode="url"
+              placeholder="https://example.com/master.m3u8"
+              spellcheck="false"
+              required
+            />
+            <button class="button button-primary" type="submit">Add URL</button>
+          </form>
+          <p class="hint">
+            Protected streams need the StreamDock extension. The extension adds the captured
+            Referer, Origin and User-Agent headers for this tab.
+          </p>
+        </section>
+
+        <section class="downloads" aria-labelledby="downloads-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Download manager</p>
+              <h2 id="downloads-title">Downloads</h2>
+            </div>
+            <span id="job-count" class="pill">0 jobs</span>
+          </div>
+          <div id="jobs" class="jobs"></div>
+          <div id="empty" class="empty-state">
+            <div class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26">
+                <path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1Zm-7 15a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v1.5A1.5 1.5 0 0 1 18.5 22h-13A1.5 1.5 0 0 1 4 20.5V19a1 1 0 0 1 1-1Z"/>
+              </svg>
+            </div>
+            <strong>No downloads yet</strong>
+            <p>Open a detected stream from the extension, or add a direct URL above.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>StreamDock runs entirely in this tab.</span>
+        <span>HLS · AES-128 · fMP4 · mux.js</span>
+      </footer>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
