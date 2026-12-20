@@ -176,8 +176,7 @@ export class SegmentPool {
       percent: total ? (this.completed / total) * 100 : 100,
       loadedBytes: this.loadedBytes,
       speed: this.speedMeter.speed(),
-      activeThreads: this.inFlight.size,
-      contentLength: this.contentLength
+      activeThreads: this.inFlight.size
     });
 
     if (this.completed === total && !this.paused && !this.cancelled && !this.failed) {
