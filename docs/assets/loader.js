@@ -1,4 +1,4 @@
-const parts = ['app-0.txt', 'app-1.txt', 'app-2.txt', 'app-3.txt', 'app-4.txt'];
+const parts = ['app-0.txt', 'app-1.txt', 'app-2.txt', 'app-3.txt', 'app-4.txt', 'app-5.txt', 'app-6.txt', 'app-7.txt', 'app-8.txt'];
 const base = new URL('./', import.meta.url);
 
 async function fetchText(name) {
