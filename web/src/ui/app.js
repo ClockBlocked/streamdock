@@ -383,7 +383,7 @@ jobsEl.addEventListener('click', async (event) => {
     button.disabled = true;
     try {
       const result = await saveBlob(job.output.blob, manager.getOutputFilename(job));
-      showToast(result.method === 'picker' ? 'Saved to disk.' : 'Download started. Check your browser downloads.');
+      showToast(result.method === 'picker' ? 'Video download finished.' : 'Download will start in a moment . . .');
     } catch (error) {
       if (error?.name !== 'AbortError') {
         showToast(error?.message || 'Could not save the file.', true);
